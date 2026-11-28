@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ChargeWise - EV Battery and Charging Intelligence">
+    <title>ChargeWise | EV Intelligence</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-shell">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">⚡</span>
+                <div>
+                    <h1>ChargeWise</h1>
+                    <small>EV Intelligence</small>
+                </div>
+            </div>
+
+            <nav class="navigation">
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#planner" class="nav-link">Charging Planner</a>
+                <a href="#stations" class="nav-link">Stations</a>
+                <a href="#insights" class="nav-link">Battery Insights</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                Demo Mode
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">EV BATTERY & CHARGING INTELLIGENCE</p>
+                    <h2>Smart charging starts here.</h2>
+                </div>
+                <div class="topbar-badge">⚡ ChargeWise</div>
+            </header>
+
+            <section id="dashboard" class="section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Dashboard</h2>
+                        <p>Overview of your charging ecosystem</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <span>Total Stations</span>
+                        <h3 id="total-stations">--</h3>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Available Stations</span>
+                        <h3 id="available-stations">--</h3>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Unavailable Stations</span>
+                        <h3 id="unavailable-stations">--</h3>
+                    </article>
+                </div>
+
+                <div class="content-grid">
+                    <section class="panel">
+                        <div class="panel-heading">
+                            <h3>Battery Snapshot</h3>
+                            <span class="live-label">DEMO</span>
+                        </div>
+
+                        <div class="battery-visual">
+                            <div class="battery-body">
+                                <div class="battery-fill" id="battery-fill"></div>
+                            </div>
+                            <span class="battery-cap"></span>
+                        </div>
+
+                        <div class="battery-percentage" id="battery-percentage">65%</div>
+                        <p class="muted">Illustrative battery state</p>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-heading">
+                            <h3>Battery Insights</h3>
+                        </div>
+                        <div id="dashboard-insights" class="insights-list">
+                            <p class="muted">Loading insights...</p>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <section id="planner" class="section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Charging Planner</h2>
+                        <p>Estimate charge time, energy and cost</p>
+                    </div>
+                </div>
+
+                <section class="panel">
+                    <form id="planner-form" class="planner-form">
+
+                        <div class="form-grid">
+                            <label>
+                                Battery Capacity (kWh)
+                                <input type="number" name="battery_capacity_kwh"
+                                       value="60" min="1" max="500" step="0.1" required>
+                            </label>
+
+                            <label>
+                                Current Charge (%)
+                                <input type="number" name="current_soc"
+                                       value="20" min="0" max="100" required>
+                            </label>
+
+                            <label>
+                                Target Charge (%)
+                                <input type="number" name="target_soc"
+                                       value="90" min="1" max="100" required>
+                            </label>
+
+                            <label>
+                                Charger Power (kW)
+                                <input type="number" name="charger_power_kw"
+                                       value="60" min="0.1" max="500" step="0.1" required>
+                            </label>
+
+                            <label>
+                                Electricity Price (₹/kWh)
+                                <input type="number" name="electricity_price"
+                                       value="12" min="0" max="1000" step="0.1" required>
+                            </label>
+
+                            <label>
+                                Battery Temperature (°C)
+                                <input type="number" name="temperature_c"
+                                       value="25" min="-40" max="80" required>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            Calculate Charging Estimate
+                        </button>
+                    </form>
+
+                    <div id="planner-result" class="planner-result hidden"></div>
+                </section>
+            </section>
+
+            <section id="stations" class="section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Charging Stations</h2>
+                        <p>Explore demo charging locations</p>
+                    </div>
+                </div>
+
+                <section class="panel">
+                    <div class="station-filters">
+                        <input id="station-location" type="text"
+                               placeholder="Search location...">
+
+                        <select id="station-connector">
+                            <option value="">All connectors</option>
+                            <option value="CCS2">CCS2</option>
+                            <option value="Type 2">Type 2</option>
+                            <option value="CHAdeMO">CHAdeMO</option>
+                            <option value="GB/T">GB/T</option>
+                        </select>
+
+                        <button id="station-search" class="secondary-button">
+                            Search
+                        </button>
+                    </div>
+
+                    <div id="stations-list" class="stations-grid">
+                        <p class="muted">Loading stations...</p>
+                    </div>
+
+                    <p class="demo-disclaimer">
+                        Demo data only. Station availability is not live.
+                    </p>
+                </section>
+            </section>
+
+            <section id="insights" class="section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Battery Analysis</h2>
+                        <p>Analyze battery conditions and receive recommendations</p>
+                    </div>
+                </div>
+
+                <section class="panel">
+                    <form id="insights-form" class="planner-form">
+                        <div class="form-grid">
+                            <label>
+                                State of Charge (%)
+                                <input type="number" name="current_soc"
+                                       value="65" min="0" max="100" required>
+                            </label>
+
+                            <label>
+                                Battery Temperature (°C)
+                                <input type="number" name="temperature_c"
+                                       value="25" min="-40" max="100" required>
+                            </label>
+
+                            <label>
+                                Battery Health (%)
+                                <input type="number" name="battery_health"
+                                       value="95" min="0" max="100" required>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            Analyze Battery
+                        </button>
+                    </form>
+
+                    <div id="insights-result" class="insights-list"></div>
+                </section>
+            </section>
+
+            <footer class="footer">
+                ChargeWise · EV Battery & Charging Intelligence
+                <span>Hackathon Prototype · Estimates are illustrative</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
